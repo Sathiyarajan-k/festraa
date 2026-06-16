@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Festraa | Event Booking</title>
+  <meta name="description" content="Festraa – Modern event booking platform. Browse public shows, concerts, private celebrations and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     HEADER / NAV
+═══════════════════════════════════════════════ -->
+<header id="site-header">
+  <nav class="navbar">
+    <a class="logo-text" href="#" onclick="showPage('home'); return false;">Festraa</a>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showPage('home'); return false;">Home</a></li>
+      <li><a href="#" onclick="showPage('home'); setTimeout(()=>document.getElementById('events').scrollIntoView({behavior:'smooth'}),80); return false;">Events</a></li>
+      <li><a href="#" onclick="showPage('about'); return false;">About</a></li>
+      <li class="auth-btns">
+        <a href="#" class="btn btn-outline guest-only" onclick="showPage('login'); return false;">Login</a>
+        <a href="#" class="btn btn-primary guest-only" onclick="showPage('register'); return false;">Register</a>
+        <a href="#" class="btn btn-outline user-only" style="display:none" onclick="showPage('profile'); return false;" id="nav-profile-link">My Profile</a>
+        <a href="#" class="btn btn-outline user-only" style="display:none" id="nav-logout-btn">Logout</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ═══════════════════════════════════════════
+     PAGE: HOME
+═══════════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero" id="hero-top">
+    <div class="hero-blob-1"></div>
+    <div class="hero-blob-2"></div>
+    <div class="hero-blob-3"></div>
+    <div class="hero-content">
+      <span class="hero-kicker fade-in">✦ Book. Celebrate. Remember.</span>
+      <h1 class="hero-title fade-in-delay">
+        Creating <span class="highlight">Lovable</span> Memories
+      </h1>
+      <p class="hero-subtitle fade-in-delay">
+        Experience the joy of perfectly curated events with our modern booking platform. From concerts to cozy family dinners.
+      </p>
+      <div class="hero-btns fade-in-delay-2">
+        <a href="#" class="btn btn-primary btn-lg"
+          onclick="document.getElementById('events').scrollIntoView({behavior:'smooth'}); return false;">
+          Browse Events
+        </a>
+        <a href="#" class="btn btn-secondary btn-lg" onclick="showPage('about'); return false;">Our Story</a>
+      </div>
+      <div class="hero-stats fade-in-delay-2">
+        <div class="stat"><div class="stat-num">2,400+</div><div class="stat-label">Events Hosted</div></div>
+        <div class="stat"><div class="stat-num">18K</div><div class="stat-label">Happy Guests</div></div>
+        <div class="stat"><div class="stat-num">99%</div><div class="stat-label">Satisfaction</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS SECTION -->
+  <section id="events">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Explore</span>
+        <h2 class="section-title">Event Categories</h2>
+        <p class="section-subtitle">Choose the perfect experience for your next big moment.</p>
+      </div>
+      <div class="grid-2">
+
+        <!-- Public Events Card -->
+        <div class="event-card">
+          <div class="card-img">
+            <img
+              src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=80"
+              alt="Public Events – concerts and festivals"
+              loading="lazy"
+            />
+            <span class="card-badge">Open to All</span>
+          </div>
+          <div class="card-body">
+            <span class="card-cat">Festivals &amp; Shows</span>
+            <h3 class="card-title">Public Events</h3>
+            <p class="card-desc">Music concerts, tech fests, cultural shows, and mass celebrations. Join the vibe and be part of something bigger!</p>
+            <button class="btn btn-primary" onclick="openBookingModal('Public')">Book Now</button>
+          </div>
+        </div>
+
+        <!-- Private Events Card -->
+        <div class="event-card">
+          <div class="card-img">
+            <img
+              src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80"
+              alt="Private Events – weddings and gatherings"
+              loading="lazy"
+            />
+            <span class="card-badge">Bespoke</span>
+          </div>
+          <div class="card-body">
+            <span class="card-cat">Bespoke &amp; Intimate</span>
+            <h3 class="card-title">Private Arrangements</h3>
+            <p class="card-desc">Marriages, family functions, and corporate dinners with bespoke food, decor, and personalised services.</p>
+            <button class="btn btn-secondary" onclick="openBookingModal('Private')">Plan Now</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Why Festraa</span>
+        <h2 class="section-title">What Sets Us Apart</h2>
+        <p class="section-subtitle">Every detail, curated with care.</p>
+      </div>
+      <div class="features-grid why-bg" style="padding: 3rem 2rem; gap: 2rem;">
+        <div class="feature-card">
+          <div class="feat-icon">✨</div>
+          <div class="feat-title">Premium Curation</div>
+          <p class="feat-desc">We handpick every event and service provider to guarantee extraordinary quality.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feat-icon">🔒</div>
+          <div class="feat-title">Secure Booking</div>
+          <p class="feat-desc">Verified profiles and secure transactions for your total peace of mind.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feat-icon">💬</div>
+          <div class="feat-title">24/7 Support</div>
+          <p class="feat-desc">Our concierge team is always ready to help you craft the perfect memory.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 <span>Festraa</span>. Crafted with love for unforgettable moments.</p>
+    </div>
+  </footer>
+</div><!-- /page-home -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE: ABOUT
+═══════════════════════════════════════════════ -->
+<div id="page-about" class="page">
+
+  <section style="padding: 10rem 0 5rem; background: linear-gradient(135deg, var(--bg), var(--warm) 60%, var(--lilac)); text-align: center;">
+    <div class="container">
+      <span class="section-eyebrow">Our Story</span>
+      <h1 class="hero-title" style="margin-top:1rem;">
+        Our <span class="highlight">Lovable</span> Journey
+      </h1>
+      <p class="hero-subtitle">Redefining how you celebrate life's most precious moments.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-content">
+          <span class="section-eyebrow">Who We Are</span>
+          <h2 class="section-title" style="display:block; text-align:left; margin-top:0.8rem;">
+            Born From a<br>Simple Idea
+          </h2>
+          <p>
+            Festraa was born from a simple belief: that every event – whether a massive concert or an intimate dinner – deserves a touch of magic and a seamless booking experience.
+          </p>
+          <p>
+            Our platform connects discerning hosts with world-class events and bespoke services, ensuring that the planning is as joyful as the celebration itself.
+          </p>
+          <br/>
+          <a href="#" class="btn btn-primary" onclick="showPage('home'); setTimeout(()=>document.getElementById('events').scrollIntoView({behavior:'smooth'}),80); return false;">
+            Explore Events
+          </a>
+        </div>
+        <div class="about-img">
+          <img
+            src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80"
+            alt="Events crowd"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: #FDFBF7; padding: 6rem 0;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Our Values</span>
+        <h2 class="section-title">Why Choose Us?</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feat-icon">🎯</div>
+          <div class="feat-title">Curation</div>
+          <p class="feat-desc">We handpick every event and service provider to ensure premium quality for our guests.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feat-icon">🔐</div>
+          <div class="feat-title">Security</div>
+          <p class="feat-desc">Secure payments and verified profiles for total peace of mind throughout your journey.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feat-icon">💞</div>
+          <div class="feat-title">Support</div>
+          <p class="feat-desc">Our concierge team is available 24/7 to help you craft every unforgettable memory.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 <span>Festraa</span>. Crafted with love.</p>
+    </div>
+  </footer>
+</div><!-- /page-about -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE: LOGIN
+═══════════════════════════════════════════════ -->
+<div id="page-login" class="page">
+  <div class="auth-page">
+    <div class="auth-card">
+      <a href="#" class="back" onclick="showPage('home'); return false;">← Back to Home</a>
+      <h1>Welcome <span>Back</span></h1>
+      <p class="sub">Sign in to continue your Festraa journey.</p>
+      <div id="login-error" style="color:#e05a5a;font-size:0.9rem;margin-bottom:1rem;display:none;"></div>
+      <div class="form-group" style="text-align:left">
+        <label for="login-user">Username</label>
+        <input type="text" id="login-user" class="form-input" placeholder="Enter your username" autocomplete="username" />
+      </div>
+      <div class="form-group" style="text-align:left">
+        <label for="login-pass">Password</label>
+        <input type="password" id="login-pass" class="form-input" placeholder="••••••••" autocomplete="current-password" />
+      </div>
+      <button class="btn btn-primary" style="width:100%;margin-top:0.5rem;padding:1rem;" onclick="handleLogin()">Sign In</button>
+      <p class="auth-foot">New here? <a href="#" onclick="showPage('register'); return false;">Create an Account</a></p>
+    </div>
+  </div>
+</div><!-- /page-login -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE: REGISTER
+═══════════════════════════════════════════════ -->
+<div id="page-register" class="page">
+  <div class="auth-page">
+    <div class="auth-card" style="max-width:600px;">
+      <a href="#" class="back" onclick="showPage('home'); return false;">← Back to Home</a>
+      <h1>Join <span>Festraa</span></h1>
+      <p class="sub">Create an account to start booking unforgettable moments.</p>
+      <div id="reg-error" style="color:#e05a5a;font-size:0.9rem;margin-bottom:1rem;display:none;"></div>
+
+      <div class="form-row">
+        <div class="form-group" style="text-align:left">
+          <label>Full Name</label>
+          <input type="text" id="reg-fullname" class="form-input" placeholder="John Doe" />
+        </div>
+        <div class="form-group" style="text-align:left">
+          <label>Username</label>
+          <input type="text" id="reg-username" class="form-input" placeholder="johndoe123" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group" style="text-align:left">
+          <label>Phone Number</label>
+          <input type="tel" id="reg-phone" class="form-input" placeholder="+91 98765 43210" />
+        </div>
+        <div class="form-group" style="text-align:left">
+          <label>Email Address</label>
+          <input type="email" id="reg-email" class="form-input" placeholder="john@example.com" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group" style="text-align:left">
+          <label>Password</label>
+          <input type="password" id="reg-pass" class="form-input" placeholder="••••••••" />
+        </div>
+        <div class="form-group" style="text-align:left">
+          <label>Confirm Password</label>
+          <input type="password" id="reg-confirm" class="form-input" placeholder="••••••••" />
+        </div>
+      </div>
+      <div class="form-group" style="text-align:left">
+        <label>Full Address</label>
+        <input type="text" id="reg-address" class="form-input" placeholder="123 Luxury Lane, Festraa District" />
+      </div>
+      <div class="form-row">
+        <div class="form-group" style="text-align:left">
+          <label>City</label>
+          <input type="text" id="reg-city" class="form-input" placeholder="Chennai" />
+        </div>
+        <div class="form-group" style="text-align:left">
+          <label>State</label>
+          <input type="text" id="reg-state" class="form-input" placeholder="Tamil Nadu" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group" style="text-align:left">
+          <label>Pincode</label>
+          <input type="text" id="reg-pincode" class="form-input" placeholder="600001" />
+        </div>
+        <div class="form-group" style="text-align:left">
+          <label>Country</label>
+          <input type="text" id="reg-country" class="form-input" placeholder="India" />
+        </div>
+      </div>
+
+      <button class="btn btn-primary" style="width:100%;margin-top:1rem;padding:1rem;" onclick="handleRegister()">Create My Account</button>
+      <p class="auth-foot">Already have an account? <a href="#" onclick="showPage('login'); return false;">Sign In</a></p>
+    </div>
+  </div>
+</div><!-- /page-register -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE: PROFILE
+═══════════════════════════════════════════════ -->
+<div id="page-profile" class="page">
+  <div class="profile-page" style="padding-top:7rem;">
+    <div class="container">
+      <div class="profile-card">
+        <div style="position:absolute;top:2rem;right:2rem;">
+          <button class="btn btn-outline" style="padding:0.5rem 1.2rem;font-size:0.82rem;" onclick="alert('Profile editing coming soon!')">Edit Profile</button>
+        </div>
+        <div class="profile-avatar">
+          <img src="https://ui-avatars.com/api/?name=User&background=FFB7B2&color=fff&size=200" alt="Profile" id="profile-img" />
+        </div>
+        <h1 class="profile-name" id="p-fullname">User Name</h1>
+        <p class="profile-handle" id="p-username">@username</p>
+
+        <div class="info-grid">
+          <div class="info-tile"><span class="info-lbl">Member Since</span><span class="info-val" id="p-since">—</span></div>
+          <div class="info-tile"><span class="info-lbl">Email</span><span class="info-val" id="p-email">—</span></div>
+          <div class="info-tile"><span class="info-lbl">Phone</span><span class="info-val" id="p-phone">—</span></div>
+          <div class="info-tile"><span class="info-lbl">Address</span><span class="info-val" id="p-address">—</span></div>
+          <div class="info-tile"><span class="info-lbl">City</span><span class="info-val" id="p-city">—</span></div>
+          <div class="info-tile"><span class="info-lbl">State</span><span class="info-val" id="p-state">—</span></div>
+          <div class="info-tile"><span class="info-lbl">Pincode</span><span class="info-val" id="p-pincode">—</span></div>
+          <div class="info-tile"><span class="info-lbl">Country</span><span class="info-val" id="p-country">—</span></div>
+        </div>
+
+        <div class="bookings-section">
+          <h2 class="bookings-title">Recent Bookings</h2>
+          <div id="bookings-list">
+            <p style="color:var(--muted);">No bookings yet. Start your journey today!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 <span>Festraa</span>. Crafted with love.</p>
+    </div>
+  </footer>
+</div><!-- /page-profile -->
+
+
+<!-- ═══════════════════════════════════════════
+     BOOKING MODAL
+═══════════════════════════════════════════════ -->
+<div class="modal" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-box">
+    <button class="close-btn" id="modal-close" aria-label="Close">&times;</button>
+    <h2 class="modal-title" id="modal-title">Book Your Event</h2>
+    <p class="modal-subtitle" id="modal-subtitle"></p>
+
+    <div class="form-group">
+      <label for="ev-select">Select Event</label>
+      <select id="ev-select" class="form-input" required>
+        <option value="">-- Choose an Event --</option>
+      </select>
+    </div>
+
+    <div id="private-extras" class="private-hidden">
+      <div class="form-group">
+        <label>Additional Services</label>
+        <div class="services-wrap">
+          <label class="service-label"><input type="checkbox" name="svc" value="Food" /> Food Arrangements</label>
+          <label class="service-label"><input type="checkbox" name="svc" value="Resort" /> Resort Booking</label>
+          <label class="service-label"><input type="checkbox" name="svc" value="Organiser" /> Event Organiser</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="ev-date">Event Date</label>
+      <input type="date" id="ev-date" class="form-input" required />
+    </div>
+    <div class="form-group">
+      <label for="ev-guests">Number of Guests</label>
+      <input type="number" id="ev-guests" class="form-input" placeholder="e.g. 50" min="1" required />
+    </div>
+    <input type="hidden" id="ev-type" />
+    <button class="btn btn-primary" style="width:100%;padding:1rem;" onclick="submitBooking()">Complete Booking</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">Booking Successful!</div>
+
+<script src="script.js"></script>
+</body>
+</html>
